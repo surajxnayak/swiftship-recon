@@ -1,0 +1,32 @@
+Subject: Billing dispute: 5 invoices, $2,655.75 (Coastal Parcel Lines)
+To: Coastal Parcel Lines Accounts Receivable <billing@coastal-parcel.example>
+From: SwiftShip Logistics Carrier Billing <carrier-billing@swiftship.example>
+
+Hello Coastal Parcel Lines billing team,
+
+We have checked your invoices for orders placed between 28 Nov 2026 and 27 Dec 2026 against our contract rate card and our order records. 5 invoices do not match. We are disputing $2,655.75 in total and holding payment on that amount only.
+
+Billed twice (3 invoices, $2,415.00)
+- INV-20022 bills $1,880.00 for order ORD-1018. You already billed this order on INV-20018 (dated 11 Dec 2026) for $1,880.00. Disputed: $1,880.00.
+- INV-20007 bills $355.00 for order ORD-1003. You already billed this order on INV-20003 (dated 04 Dec 2026) for $355.00. Disputed: $355.00.
+- INV-20044 bills $180.00 for order ORD-1038. You already billed this order on INV-20042 (dated 21 Dec 2026) for $180.00. Disputed: $180.00.
+
+Above the contract rate (1 invoice, $5.75)
+- INV-20009 bills $285.75 for order ORD-1006. Contract rate: $30.00 base + 200 kg x $1.25 per kg = $280.00. Disputed: $5.75. We will pay the contract amount of $280.00 as normal.
+
+Billed for a cancelled order (1 invoice, $235.00)
+- INV-20039 bills $235.00 for order ORD-1036, which was cancelled in our system. Your scans show it was still carried (delivered 18 Dec 2026 14:28 UTC). Please send the booking reference so we can trace where the cancellation was missed. Disputed: $235.00.
+
+What we need from you
+Please send a credit note for $2,655.75, or the proof behind each charge (signed delivery note, weight ticket or the rate you applied), by 04 Jan 2027.
+
+What happens next
+- Today: the disputed amounts above are on hold. Everything else you have billed, including the contract amount on any invoice we dispute only in part, is paid on the normal schedule.
+- By 04 Jan 2027: we apply your credit note, or we review your proof and reply within two working days.
+- If we have not heard from you by 04 Jan 2027: we deduct $2,655.75 from the next payment run and send you the remittance detail.
+
+If any line looks wrong to you, reply to this email and we will go through it together.
+
+Regards,
+Carrier Billing
+SwiftShip Logistics

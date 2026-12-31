@@ -1,0 +1,29 @@
+Subject: Your order ORD-1048 is late: where it is and what happens next
+To: Vantage Auto Parts Logistics <logistics@vantage-auto-parts.example>
+From: SwiftShip Logistics Customer Operations <customer-ops@swiftship.example>
+
+Hello Vantage Auto Parts team,
+
+Your order ORD-1048 was promised for 24 Dec 2026 and has not been delivered. As of 28 Dec 2026 06:00 UTC it is 4 days late. We are sorry. Here is exactly where things stand.
+
+Where your shipment is
+- Carrier: RedRock Haulage.
+- Last scan: in transit at Memphis, TN on 25 Dec 2026 22:10 UTC.
+- There has been no scan since then (55 hours 50 minutes).
+- The carrier marked it delayed at Memphis, TN on 23 Dec 2026 14:05 UTC.
+
+What we are doing
+- We have opened a trace with RedRock Haulage and asked for the shipment's physical location and a firm delivery date.
+- You will hear from us by 29 Dec 2026 06:00 UTC: with the delivery date if the carrier has given one, and with what we are doing next if it has not.
+- If the carrier cannot locate the shipment by 30 Dec 2026 06:00 UTC, we will call you to agree a replacement shipment or a refund.
+
+What you are owed
+- Your Enterprise agreement gives a late-delivery credit of 5% of the order value for each day late, up to 25%.
+- Your order value is $8,200.00. At 4 days late the credit is $1,640.00 today. It can rise to $2,050.00 if the delay continues.
+- You do not need to file a claim. Any credit will appear on your next invoice once the order is delivered.
+
+If anything here does not match what you are seeing, reply to this email and we will call you back the same day.
+
+Regards,
+Customer Operations
+SwiftShip Logistics

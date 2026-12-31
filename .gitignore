@@ -1,0 +1,16 @@
+# the database is rebuilt from data/seed/ on first run
+data/swiftship.db
+data/swiftship.db-*
+data/.write_test
+data/live/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# never commit secrets
+.streamlit/secrets.toml
+.env

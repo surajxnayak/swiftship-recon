@@ -1,0 +1,37 @@
+{
+  "batch": "seed-2026-12-28",
+  "exported_at": "2026-12-28T06:00:00Z",
+  "description": "SwiftShip assignment seed: 30 days of orders (28 Nov to 27 Dec 2026) as exported on the morning of 28 Dec 2026.",
+  "files": [
+    {
+      "path": "erp/orders_export.csv",
+      "kind": "orders",
+      "format": "csv"
+    },
+    {
+      "path": "erp/orders_late_batch.json",
+      "kind": "orders",
+      "format": "json"
+    },
+    {
+      "path": "tracking/webhooks.jsonl",
+      "kind": "events",
+      "format": "jsonl"
+    },
+    {
+      "path": "billing/carrier_invoices.json",
+      "kind": "invoices",
+      "format": "json"
+    },
+    {
+      "path": "billing/carrier_invoices_dec.csv",
+      "kind": "invoices",
+      "format": "csv"
+    },
+    {
+      "path": "billing/refund_claims.csv",
+      "kind": "claims",
+      "format": "csv"
+    }
+  ]
+}

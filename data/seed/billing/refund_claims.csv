@@ -1,0 +1,12 @@
+claim_id,order_id,customer,amount,currency,reason,claim_date,notes
+CLM-3001,ORD-1001,Halcyon Medical Supply,USD 120.00,,Damaged,04/12/2026,Filed by customer portal
+CLM-3002,ORD-1007,Orbit Retail Group,300.0,USD,late_delivery,07-Dec-2026,Filed by customer portal
+CLM-3003,ORD-1004,Halcyon Medical Supply,640.00,USD,Late delivery,"Dec 8, 2026",Filed by customer portal
+CLM-3003,ORD-1004,Halcyon Medical Supply,640.00,USD,Late delivery,"Dec 8, 2026",Filed by customer portal
+CLM-3004,ORD-1009,Orbit Retail Group,192.50 USD,,late_delivery,2026-12-09T00:00:00Z,Filed by customer portal
+CLM-3005,ORD-1016,Lumen Office Supply,495.00,USD,Not delivered,2026-12-12,Filed by customer portal
+CLM-3006,ORD-1017,Vantage Auto Parts,"$2,250.00",,late_delivery,18/12/2026,Filed by customer portal
+CLM-3007,ORD-9003,Tideline Outfitters,USD 150.00,,Damaged,19-Dec-2026,Filed by customer portal
+CLM-3008,ORD-1034,Halcyon Medical Supply,780.0,USD,late_delivery,"Dec 23, 2026",Filed by customer portal
+CLM-3009,ORD-1041,Brightwater Pet Supply,264.00,USD,Late delivery,2026-12-27T00:00:00Z,Filed by customer portal
+CLM-3901,ORD-1012,Pinecrest Hardware,see email,USD,damaged,2026-12-12,Amount pending
