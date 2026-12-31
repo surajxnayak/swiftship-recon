@@ -42,10 +42,16 @@ TIER_OPTIONS = ["Enterprise", "Standard", "Unknown"]
 # Only what the theme in config.toml has no option for. The page has one loud thing, the road sign at the top that says where
 # the money is going; everything below it is plain text, rules and tables, with a box only around the controls that decide.
 STYLE = """<style>
-:root {--sign: #00604a; --rule: #c6d1cb; --works: #fff3c4; --works-line: #d9a400;}
-.st-key-sign {background: var(--sign); border-radius: 1rem; box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 9px #fff; padding: 2rem 2.25rem 1.75rem; margin-bottom: .5rem;}
-.st-key-sign :is(h1, p, dt, dd, [data-testid="stMetricValue"]) {color: #fff !important;}
-.st-key-sign svg {stroke: #fff !important;}
+:root {--sign: #00604a; --on-sign: #fff; --rule: #c6d1cb; --edge: #7d8c84; --works: #fff3c4; --works-line: #d9a400;}
+[data-testid="stMainBlockContainer"] {max-width: 1440px; margin-inline: auto;}
+/* Keyboard users see where they are: a solid ring, white on the sign. */
+:is(button, a, summary, [role="tab"]):focus-visible {outline: 3px solid var(--sign) !important; outline-offset: 2px;}
+.st-key-sign :focus-visible {outline-color: var(--on-sign) !important;}
+[data-testid="stTab"]:focus-visible {outline-offset: -3px;}
+[data-testid="stElementToolbar"]:focus-within {opacity: 1;}
+.st-key-sign {background: var(--sign); border-radius: 1rem; box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 9px var(--on-sign); padding: 2rem 2.25rem 1.75rem; margin-bottom: .5rem;}
+.st-key-sign :is(h1, p, dt, dd, [data-testid="stMetricValue"]) {color: var(--on-sign) !important;}
+.st-key-sign svg {stroke: var(--on-sign) !important;}
 .st-key-sign h1 {padding: 0 0 .75rem; line-height: 1.1; text-wrap: balance;}
 .st-key-sign [data-testid="stCaptionContainer"] {opacity: 1;}
 .st-key-sign [data-testid="stColumn"]:first-child [data-testid="stVerticalBlock"] {height: 100%; justify-content: space-between;}
@@ -54,11 +60,15 @@ STYLE = """<style>
 [data-testid="stMetricValue"] {font-variant-numeric: tabular-nums; line-height: 1.15; padding: 0;}
 [data-testid="stMetricLabel"] p {font-size: 1rem; font-weight: 600;}
 .st-key-sign [data-testid="stMetricLabel"] p {font-size: 1.375rem; font-weight: 700;}
-.st-key-sign [data-testid="stMetricValue"] {font-size: 2.75rem; font-weight: 800;}
-.st-key-sign .ways {margin: 0; padding: .625rem 0 0; border-top: 3px solid #fff;}
+.st-key-sign [data-testid="stMetricValue"] {font-size: 3.25rem; font-weight: 800; line-height: 1;}
+.st-key-sign .ways {margin: 0; padding: .625rem 0 0; border-top: 3px solid var(--on-sign);}
 .ways div {display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .25rem 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3;}
 .ways dd {margin: 0; font-weight: 700; font-variant-numeric: tabular-nums;}
+[data-testid="stMultiSelect"] [role="group"], [data-testid="stTextInputRootElement"] {border-color: var(--edge);}
+:is([data-testid="stMultiSelect"] [role="group"], [data-testid="stTextInputRootElement"]):focus-within {border-color: var(--sign); box-shadow: 0 0 0 2px var(--sign);}
+.st-key-filters [data-testid="stWidgetLabel"] > div {flex: none; margin-left: .25rem;}
 .st-key-kpis {padding: .5rem 0;}
+.st-key-kpis [data-testid="stColumn"] {border-top: 1px solid var(--rule); padding-top: .625rem;}
 .st-key-fixes [data-testid="stHorizontalBlock"] {border-top: 1px solid var(--rule); padding-top: .75rem;}
 .st-key-fixes [data-testid="stColumn"]:last-child {flex: none; width: auto; min-width: max-content;}
 .st-key-fixes [data-testid="stColumn"]:last-child p {text-align: right; font-size: 1.25rem; font-variant-numeric: tabular-nums;}
@@ -68,12 +78,25 @@ STYLE = """<style>
 [data-testid="stMain"] hr {margin: 1rem 0 0;}
 [data-testid="stMarkdownContainer"] p {max-width: 80ch;}
 [data-testid="stTable"] p {max-width: none;}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {background: #eef3f0;}
+[data-testid="stAlertContentInfo"] {color: #35443d !important;}
 [class*="st-key-email_"] {max-width: 60rem;}
 [class*="st-key-works_"] {background: var(--works); border-color: var(--works-line);}
 [data-testid="stTabs"] [role="tablist"] {gap: 1.75rem;}
 [data-testid="stTab"] {height: 48px; padding: 0;}
 [data-testid="stTab"] p {font-size: 1.0625rem; font-weight: 600;}
 [data-testid="stTab"][aria-selected="true"] {box-shadow: inset 0 -4px var(--sign);}
+/* An ID such as EVT-000060 stays in one piece. */
+@media (min-width: 1201px) {
+  .st-key-systems :is(th, td) p {font-size: .8125rem;}
+  .st-key-systems :is(th, td) {padding-right: .5rem;}
+  .st-key-systems [data-testid="stColumn"]:not(:first-child) td:is(:first-child, :last-child) p {white-space: nowrap;}
+}
+@media (min-width: 641px) and (max-width: 1400px) {[data-testid="stMainBlockContainer"] {padding-left: 2rem; padding-right: 2rem;}}
+@media (max-width: 1100px) {
+  [data-testid="stHorizontalBlock"]:has(.st-key-fixes) {flex-wrap: wrap;}
+  [data-testid="stHorizontalBlock"]:has(.st-key-fixes) > [data-testid="stColumn"] {min-width: 100%;}
+}
 /* Below this width the three records no longer fit side by side, so they go one under the other instead of being cut off. */
 @media (max-width: 1200px) {
   .st-key-systems [data-testid="stHorizontalBlock"] {flex-direction: column;}
@@ -86,8 +109,6 @@ STYLE = """<style>
   .st-key-sign [data-testid="stMetricLabel"] p {font-size: 1.125rem;}
   .st-key-sign [data-testid="stMetricValue"] {font-size: 1.75rem;}
   .ways div {font-size: 1.0625rem;}
-  .st-key-filters [data-testid="stHorizontalBlock"] {align-items: flex-end;}
-  .st-key-filters [data-testid="stColumn"] {min-width: calc(50% - .5rem);}
   .st-key-kpis [data-testid="stHorizontalBlock"] {gap: 1rem;}
   .st-key-fixes [data-testid="stHorizontalBlock"] {flex-wrap: nowrap;}
   .st-key-fixes [data-testid="stColumn"]:first-child {min-width: 0;}
@@ -322,7 +343,7 @@ def exception_table(conn, carriers, tiers, types):
     visible = [r["exception_id"] for r in rows]
     key = f"exceptions_{abs(hash(tuple(visible)))}"
     event = st.dataframe(
-        frame, hide_index=True, height=318, on_select="rerun", selection_mode="single-cell", key=key,
+        frame, hide_index=True, height=336, on_select="rerun", selection_mode="single-cell", key=key,
         column_config=widths(Exception=146, Type=124, Carrier=82, Tier=78, Status=122, **{"What is wrong": 557})
         | {"$ at risk": st.column_config.NumberColumn(format="dollar", width=80)},
     )
@@ -446,7 +467,7 @@ def exception_detail(conn, exception_id: str) -> None:
     st.markdown(esc(exc["calculation"]))
 
     st.markdown("#### The three systems, side by side")
-    erp, tracking, billing = st.container(key="systems").columns([0.8, 1.45, 1.4])
+    erp, tracking, billing = st.container(key="systems").columns([0.75, 1.6, 1.3])
     with erp:
         erp_panel(conn, order_id)
     with tracking:
