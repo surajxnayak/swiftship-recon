@@ -1,0 +1,42 @@
+{
+  "about": "Every fixed rule and contract number the reconciliation uses lives in this one file. These are sample terms written for the SwiftShip assignment scenario. On Day 1 they are replaced with the figures in SwiftShip's real carrier and customer contracts.",
+
+  "base_currency": "USD",
+  "fx_rates_to_usd": {
+    "USD": "1",
+    "EUR": "1.08",
+    "GBP": "1.26",
+    "INR": "0.012"
+  },
+
+  "carriers": {
+    "NSF": { "name": "NorthStar Freight",    "base_usd": "40.00", "per_kg_usd": "0.90", "billing_contact": "billing@northstar-freight.example" },
+    "BLX": { "name": "BlueLine Express",     "base_usd": "55.00", "per_kg_usd": "1.10", "billing_contact": "billing@blueline-express.example" },
+    "RDR": { "name": "RedRock Haulage",      "base_usd": "35.00", "per_kg_usd": "0.75", "billing_contact": "billing@redrock-haulage.example" },
+    "CPL": { "name": "Coastal Parcel Lines", "base_usd": "30.00", "per_kg_usd": "1.25", "billing_contact": "billing@coastal-parcel.example" }
+  },
+
+  "billing_tolerance": { "percent": "2", "minimum_usd": "1.00" },
+
+  "sla_penalty": {
+    "Enterprise": { "percent_per_day": "5", "cap_percent": "25" },
+    "Standard":   { "percent_per_day": "2", "cap_percent": "10" }
+  },
+
+  "stall_threshold_hours": 48,
+
+  "erp_slash_dates_are_day_first": true,
+
+  "follow_up": {
+    "carrier_reply_days": 7,
+    "customer_update_hours": 24,
+    "customer_escalation_hours": 48
+  },
+
+  "ops_alerts": {
+    "carrier_feed_silent_hours": 24,
+    "quarantine_backlog_records": 30
+  },
+
+  "customer_estimate_monthly_usd": "18000.00"
+}

@@ -1,0 +1,56 @@
+order_id,customer,customer_tier,carrier,status,order_date,promised_date,order_value,weight_kg
+ord-1001,Halcyon Medical Supply,enterprise,NSF,OPEN,"Nov 28, 2026",02/12/2026,"5,200.00",410 kg
+ORD-1002,Pinecrest Hardware,STD,RDR,Confirmed,2026-11-28T00:00:00Z,31/11/2026,$2200,300
+ORD-1003,Tideline Outfitters,Std,CPL,open,2026-11-29,"Dec 3, 2026",2400,260.0
+ORD-1004,Halcyon Medical Supply,Enterprise,RDR,Open,29/11/2026,2026-12-03T00:00:00Z,6400.00,480 kg
+ORD-1005,Lumen Office Supply,standard,RDR,OPEN,30-Nov-2026,2026-12-04,"1,600.00",500
+ORD-1006,Copperfield Crafts,STD,CPL,Confirmed,"Nov 30, 2026",05/12/2026,$1250,200.0
+ORD-1007,Orbit Retail Group,Enterprise ,BLX,open,2026-12-01T00:00:00Z,04-Dec-2026,4300,290 kg
+ORD-1008,Brightwater Pet Supply,Standard,NorthStar Freight,Open,2026-12-01,"Dec 5, 2026",2100.00,333
+ORD-1009,Orbit Retail Group,enterprise,RDR,OPEN,02/12/2026,2026-12-05T00:00:00Z,"3,850.00",260.0
+ORD-1010,"Marlow, Finch & Co",STD,cpl,Confirmed,02-Dec-2026,2026-12-07,$1700,240 kg
+ORD-1011,Vantage Auto Parts,Enterprise ,BLX,open,"Dec 3, 2026",07/12/2026,3600,185
+ord-1012,Pinecrest Hardware,Standard,BLX,Open,2026-12-03T00:00:00Z,08-Dec-2026,1850.00,320.0
+ORD-1013,Pinecrest Hardware,standard,RDR,OPEN,2026-12-03,"Dec 8, 2026","2,200.00",380 kg
+ ORD-1014 ,Copperfield Crafts,STD,RDR,Confirmed,04/12/2026,2026-12-08T00:00:00Z,$640,12
+ORD-1015,Kestrel Fresh Foods,Enterprise ,BLX,open,04-Dec-2026,2026-12-08,5100,360.0
+ORD-1016,Lumen Office Supply,Standard,NSF,Open,"Dec 5, 2026",09/12/2026,1980.00,300 kg
+ORD-1017,Vantage Auto Parts,enterprise,RedRock Haulage,OPEN,2026-12-05T00:00:00Z,09-Dec-2026,"9,000.00",720
+ORD-1018,Tideline Outfitters,STD,CPL,Confirmed,2026-12-06,"Dec 10, 2026",$3900,1480.0
+ORD-1019,Kestrel Fresh Foods,Enterprise ,BLX,open,06/12/2026,2026-12-10T00:00:00Z,6200,540 kg
+ORD-1020,Brightwater Pet Supply,Standard,nsf,Open,07-Dec-2026,2026-12-11,2750.00,230
+ORD-1021,Lumen Office Supply,standard,RDR,OPEN,"Dec 7, 2026",11/12/2026,"1,750.00",210.0
+ORD-1022,Copperfield Crafts,STD,CPL,cancelled,2026-12-08T00:00:00Z,12-Dec-2026,$1100,140 kg
+ord-1023,Halcyon Medical Supply,Enterprise ,NSF,open,2026-12-08,"Dec 12, 2026",4450,390
+ORD-1024,"Marlow, Finch & Co",Standard,BLX,Open,09/12/2026,2026-12-14T00:00:00Z,2050.00,175.0
+ORD-1025,Tideline Outfitters,standard,NSF,OPEN,09-Dec-2026,2026-12-13,TBC,280 kg
+ORD-1026,Kestrel Fresh Foods,ENT,NorthStar Freight,Confirmed,"Dec 10, 2026",13/12/2026,$4800,350
+ ORD-1027 ,Orbit Retail Group,Enterprise ,NSF,open,2026-12-10T00:00:00Z,14-Dec-2026,5600,450.0
+ORD-1028,Pinecrest Hardware,Standard,CPL,Open,2026-12-11,"Dec 15, 2026",1350.00,95 kg
+ORD-1029,Orbit Retail Group,enterprise,,Cancelled,11/12/2026,2026-12-16T00:00:00Z,"3,300.00",210
+ORD-1030,Tideline Outfitters,STD,blx,Confirmed,12-Dec-2026,2026-12-16,$2950,410.0
+,Lumen Office Supply,Standard,NSF,Open,12/12/2026,16/12/2026,1425.00,118
+ORD-1031,Brightwater Pet Supply,Std,RDR,open,"Dec 12, 2026",16/12/2026,1900,220 kg
+ORD-1032,Vantage Auto Parts,Enterprise,BLX,Open,2026-12-13T00:00:00Z,17-Dec-2026,4700.00,275
+ORD-1033,"Marlow, Finch & Co",standard,CPL,OPEN,2026-12-13,"Dec 17, 2026","1,450.00",150.0
+ord-1034,Halcyon Medical Supply,ENT,RDR,Confirmed,14/12/2026,2026-12-17T00:00:00Z,$5200,430 kg
+ORD-1035,Lumen Office Supply,Std,NorthStar Freight,open,14-Dec-2026,2026-12-18,1500,110
+ORD-1036,"Marlow, Finch & Co",Standard,CPL,CANCELED,"Dec 15, 2026",19/12/2026,1650.00,164.0
+ORD-1037,Kestrel Fresh Foods,enterprise,,OPEN,2026-12-15T00:00:00Z,19-Dec-2026,"3,900.00",305 kg
+ORD-1038,Copperfield Crafts,STD,CPL,Confirmed,2026-12-16,"Dec 19, 2026",$1480,120
+ORD-1039,Brightwater Pet Supply,Platinum,CPL,open,16/12/2026,2026-12-20T00:00:00Z,1250,90.0
+ ORD-1040 ,Halcyon Medical Supply,Enterprise,cpl,Open,17-Dec-2026,2026-12-21,4100.00,285 kg
+ORD-1041,Brightwater Pet Supply,standard,RDR,OPEN,"Dec 17, 2026",20/12/2026,"3,300.00",340
+ORD-1042,Pinecrest Hardware,STD,N/A,Confirmed,2026-12-18T00:00:00Z,22-Dec-2026,$1200,85.0
+ORD-1043,Pinecrest Hardware,Std,,cancelled,2026-12-18,"Dec 23, 2026",1750,130 kg
+ORD-1044,Vantage Auto Parts,Enterprise,Coastal Parcel Lines,Open,19/12/2026,2026-12-23T00:00:00Z,4200.00,310
+ord-1045,Orbit Retail Group,enterprise,NSF,OPEN,19-Dec-2026,2026-12-22,"7,250.00",620.0
+ORD-1046,Marlow, Finch & Co,STD,BLX,Confirmed,2026-12-20,24/12/2026,$1950,160 kg
+ORD-1047,Halcyon Medical Supply,Enterprise ,CPL,open,2026-12-20T00:00:00Z,24-Dec-2026,5800,445
+ORD-1048,Vantage Auto Parts,Enterprise,RDR,Open,2026-12-20,"Dec 24, 2026",8200.00,610.0
+ORD-1049,Tideline Outfitters,standard,NSF,OPEN,21/12/2026,2026-12-26T00:00:00Z,"2,300.00",190 kg
+ORD-1050,Lumen Office Supply,STD,,Confirmed,21-Dec-2026,2026-12-25,$1900,175
+ORD-1051,Pinecrest Hardware,Std,NSF,open,"Dec 22, 2026",26/12/2026,2600,215.0
+ORD-1052,Kestrel Fresh Foods,Enterprise,BLX,Open,2026-12-22T00:00:00Z,27-Dec-2026,4950.00,330 kg
+ORD-1003,Tideline Outfitters,Std,CPL,open,2026-11-29,"Dec 3, 2026",2400,260.0
+ORD-1015,Kestrel Fresh Foods,Enterprise ,BLX,open,04-Dec-2026,2026-12-08,5100,360.0

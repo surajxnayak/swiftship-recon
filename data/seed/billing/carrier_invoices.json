@@ -1,0 +1,389 @@
+[
+  {
+    "invoice_id": "INV-20001",
+    "order_id": "ORD-1001",
+    "carrier": "NSF",
+    "amount": "$409.00",
+    "currency": "",
+    "invoice_date": "02/12/2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20002",
+    "order_id": "ORD-1002",
+    "carrier": "RDR",
+    "amount": "USD 260.00",
+    "currency": "",
+    "invoice_date": "04-Dec-2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20003",
+    "order_id": "ORD-1003",
+    "carrier": "CPL",
+    "amount": 355.0,
+    "currency": "USD",
+    "invoice_date": "Dec 4, 2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20004",
+    "order_id": "ORD-1005",
+    "carrier": "RDR",
+    "amount": "₹34,200",
+    "currency": "",
+    "invoice_date": "2026-12-04T00:00:00Z",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20005",
+    "order_id": "ORD-1007",
+    "carrier": "BLX",
+    "amount": "374.00 USD",
+    "currency": "",
+    "invoice_date": "2026-12-05",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20003",
+    "order_id": "ORD-1003",
+    "carrier": "CPL",
+    "amount": 355.0,
+    "currency": "USD",
+    "invoice_date": "Dec 4, 2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20006",
+    "order_id": "ORD-1008",
+    "carrier": "NSF",
+    "amount": "339.705",
+    "currency": "USD",
+    "invoice_date": "05/12/2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20007",
+    "order_id": "ORD-1003",
+    "carrier": "CPL",
+    "amount": "$355.00",
+    "currency": "",
+    "invoice_date": "06-Dec-2026",
+    "memo": "Re-issued invoice"
+  },
+  {
+    "invoice_id": "INV-20008",
+    "order_id": "ORD-1004",
+    "carrier": "RedRock Haulage",
+    "amount": "USD 395.00",
+    "currency": "",
+    "invoice_date": "Dec 6, 2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20009",
+    "order_id": "ORD-1006",
+    "carrier": "CPL",
+    "amount": 285.75,
+    "currency": "USD",
+    "invoice_date": "2026-12-06T00:00:00Z",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20010",
+    "order_id": "ORD-1010",
+    "carrier": "CPL",
+    "amount": "336.60",
+    "currency": "USD",
+    "invoice_date": "2026-12-06",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20901",
+    "order_id": "ORD-1011",
+    "carrier": "BLX",
+    "amount": "TBD",
+    "currency": "USD",
+    "invoice_date": "2026-12-09",
+    "memo": "Amount to follow"
+  },
+  {
+    "invoice_id": "INV-20011",
+    "order_id": "ORD-1009",
+    "carrier": "RDR",
+    "amount": "230.00 USD",
+    "currency": "",
+    "invoice_date": "07/12/2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "inv-20012",
+    "order_id": "ORD-1011",
+    "carrier": "BLX",
+    "amount": "289.52",
+    "currency": "USD",
+    "invoice_date": "08-Dec-2026",
+    "memo": "Linehaul incl. fuel surcharge 12%"
+  },
+  {
+    "invoice_id": "INV-20013",
+    "order_id": "ORD-1012",
+    "carrier": "BLX",
+    "amount": "$455.84",
+    "currency": "",
+    "invoice_date": "Dec 8, 2026",
+    "memo": "Linehaul incl. fuel surcharge 12%"
+  },
+  {
+    "invoice_id": "INV-20014",
+    "order_id": "ORD-1015",
+    "carrier": "BLX",
+    "amount": "USD 451.00",
+    "currency": "",
+    "invoice_date": "2026-12-08T00:00:00Z",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20015",
+    "order_id": "ORD-1014",
+    "carrier": "RDR",
+    "amount": 44.95,
+    "currency": "USD",
+    "invoice_date": "2026-12-09",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20016",
+    "order_id": "ORD-1016",
+    "carrier": "NorthStar Freight",
+    "amount": "€287,50",
+    "currency": "",
+    "invoice_date": "10/12/2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20017",
+    "order_id": "ORD-1019",
+    "carrier": "BLX",
+    "amount": "726.88 USD",
+    "currency": "",
+    "invoice_date": "10-Dec-2026",
+    "memo": "Linehaul incl. fuel surcharge 12%"
+  },
+  {
+    "invoice_id": "INV-20902",
+    "order_id": "ORD-1015",
+    "carrier": "BLX",
+    "amount": "310.00",
+    "currency": "XAU",
+    "invoice_date": "2026-12-10",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20018",
+    "order_id": "ORD-1018",
+    "carrier": "CPL",
+    "amount": "1880.00",
+    "currency": "USD",
+    "invoice_date": "Dec 11, 2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20019",
+    "order_id": "ORD-1013",
+    "carrier": "RDR",
+    "amount": "$320.00",
+    "currency": "",
+    "invoice_date": "2026-12-12T00:00:00Z",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20020",
+    "order_id": "ORD-1020",
+    "carrier": "NSF",
+    "amount": "USD 247.00",
+    "currency": "",
+    "invoice_date": "2026-12-12",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20021",
+    "order_id": "ORD-1023",
+    "carrier": "NSF",
+    "amount": 391.0,
+    "currency": "USD",
+    "invoice_date": "12/12/2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20022",
+    "order_id": "ORD-1018",
+    "carrier": "CPL",
+    "amount": "1,880.00",
+    "currency": "USD",
+    "invoice_date": "13-Dec-2026",
+    "memo": "Re-issued invoice"
+  },
+  {
+    "invoice_id": "INV-20023",
+    "order_id": "ORD-1024",
+    "carrier": "BLX",
+    "amount": "247.50 USD",
+    "currency": "",
+    "invoice_date": "Dec 13, 2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "inv-20024",
+    "order_id": "ORD-1025",
+    "carrier": "NorthStar Freight",
+    "amount": "292.00",
+    "currency": "USD",
+    "invoice_date": "2026-12-13T00:00:00Z",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20903",
+    "order_id": "ORD-1020",
+    "carrier": "NSF",
+    "amount": "$450.00",
+    "currency": "EUR",
+    "invoice_date": "2026-12-13",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20025",
+    "order_id": "ORD-1029",
+    "carrier": "BLX",
+    "amount": "$286.00",
+    "currency": "",
+    "invoice_date": "2026-12-13",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20026",
+    "order_id": "ORD-1013",
+    "carrier": "RDR",
+    "amount": "USD 320.00",
+    "currency": "",
+    "invoice_date": "14/12/2026",
+    "memo": "Re-issued invoice"
+  },
+  {
+    "invoice_id": "INV-20027",
+    "order_id": "ORD-9001",
+    "carrier": "NSF",
+    "amount": 412.0,
+    "currency": "USD",
+    "invoice_date": "14-Dec-2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20028",
+    "order_id": "ORD-1026",
+    "carrier": "NSF",
+    "amount": "355.00",
+    "currency": "USD",
+    "invoice_date": "Dec 15, 2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20029",
+    "order_id": "ORD-1027",
+    "carrier": "NSF",
+    "amount": "INR 41,250.00",
+    "currency": "",
+    "invoice_date": "2026-12-15T00:00:00Z",
+    "memo": "Linehaul plus handling fee"
+  },
+  {
+    "invoice_id": "INV-20030",
+    "order_id": "ORD-1028",
+    "carrier": "CPL",
+    "amount": "148.75",
+    "currency": "USD",
+    "invoice_date": "2026-12-15",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20031",
+    "order_id": "ORD-1017",
+    "carrier": "RDR",
+    "amount": "$575.00",
+    "currency": "",
+    "invoice_date": "16/12/2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20032",
+    "order_id": "ORD-1031",
+    "carrier": "RedRock Haulage",
+    "amount": "USD 200.00",
+    "currency": "",
+    "invoice_date": "17-Dec-2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20033",
+    "order_id": "ORD-1032",
+    "carrier": "BLX",
+    "amount": 400.4,
+    "currency": "USD",
+    "invoice_date": "Dec 17, 2026",
+    "memo": "Linehaul incl. fuel surcharge 12%"
+  },
+  {
+    "invoice_id": "INV-20034",
+    "order_id": "ORD-9002",
+    "carrier": "BLX",
+    "amount": "268.40",
+    "currency": "USD",
+    "invoice_date": "2026-12-17T00:00:00Z",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20035",
+    "order_id": "ORD-1033",
+    "carrier": "CPL",
+    "amount": "£172.60",
+    "currency": "GBP",
+    "invoice_date": "2026-12-18",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "inv-20036",
+    "order_id": "ORD-1035",
+    "carrier": "NSF",
+    "amount": "139.00",
+    "currency": "USD",
+    "invoice_date": "18/12/2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20037",
+    "order_id": "ORD-1021",
+    "carrier": "RDR",
+    "amount": "$192.50",
+    "currency": "",
+    "invoice_date": "19-Dec-2026",
+    "memo": "Linehaul"
+  },
+  {
+    "invoice_id": "INV-20038",
+    "order_id": "ORD-1030",
+    "carrier": "BLX",
+    "amount": "USD 566.72",
+    "currency": "",
+    "invoice_date": "Dec 19, 2026",
+    "memo": "Linehaul incl. fuel surcharge 12%"
+  },
+  {
+    "invoice_id": "INV-20039",
+    "order_id": "ORD-1036",
+    "carrier": "CPL",
+    "amount": 235.0,
+    "currency": "USD",
+    "invoice_date": "2026-12-19T00:00:00Z",
+    "memo": "Linehaul"
+  }
+]

@@ -1,0 +1,625 @@
+{
+  "as_of": "2026-12-28T06:00:00Z",
+  "window": {
+    "first_order_date": "2026-11-28",
+    "last_order_date": "2026-12-27",
+    "days": 30,
+    "orders": 60,
+    "events": 256,
+    "invoices": 55,
+    "claims": 9,
+    "as_of": "2026-12-28T06:00:00Z"
+  },
+  "total": {
+    "count": 49,
+    "cents": 1672461,
+    "open_count": 49,
+    "open_cents": 1672461,
+    "resolved_cents": 0
+  },
+  "by_type": [
+    {
+      "type": "SLA_BREACH",
+      "label": "SLA breach",
+      "count": 15,
+      "cents": 842910
+    },
+    {
+      "type": "BILLING_OVERCHARGE",
+      "label": "Billing overcharge",
+      "count": 14,
+      "cents": 375311
+    },
+    {
+      "type": "STALLED_SHIPMENT",
+      "label": "Stalled shipment",
+      "count": 5,
+      "cents": 236500
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "label": "Orphan or conflict",
+      "count": 15,
+      "cents": 217740
+    }
+  ],
+  "by_carrier": [
+    {
+      "carrier": "RDR",
+      "label": "RedRock Haulage",
+      "count": 13,
+      "cents": 846350
+    },
+    {
+      "carrier": "CPL",
+      "label": "Coastal Parcel Lines",
+      "count": 11,
+      "cents": 371035
+    },
+    {
+      "carrier": "NSF",
+      "label": "NorthStar Freight",
+      "count": 12,
+      "cents": 281300
+    },
+    {
+      "carrier": "BLX",
+      "label": "BlueLine Express",
+      "count": 11,
+      "cents": 147376
+    },
+    {
+      "carrier": "UNKNOWN",
+      "label": "No carrier on record",
+      "count": 2,
+      "cents": 26400
+    }
+  ],
+  "by_tier": [
+    {
+      "tier": "Enterprise",
+      "count": 18,
+      "cents": 1027030
+    },
+    {
+      "tier": "Standard",
+      "count": 20,
+      "cents": 507191
+    },
+    {
+      "tier": "Unknown",
+      "count": 11,
+      "cents": 138240
+    }
+  ],
+  "by_subtype": [
+    {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "label": "Delivered late",
+      "count": 11,
+      "cents": 554610
+    },
+    {
+      "type": "SLA_BREACH",
+      "subtype": "overdue_undelivered",
+      "label": "Past due, not delivered",
+      "count": 4,
+      "cents": 288300
+    },
+    {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "duplicate_invoice",
+      "label": "Billed twice",
+      "count": 4,
+      "cents": 273500
+    },
+    {
+      "type": "STALLED_SHIPMENT",
+      "subtype": "no_scan_48h",
+      "label": "No tracking update",
+      "count": 5,
+      "cents": 236500
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_invoice",
+      "label": "Invoice with no ERP order",
+      "count": 4,
+      "cents": 123240
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "claim_contradicts_tracking",
+      "label": "Claim contradicts tracking",
+      "count": 2,
+      "cents": 79500
+    },
+    {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "cancelled_shipment",
+      "label": "Bill for a cancelled order",
+      "count": 2,
+      "cents": 52100
+    },
+    {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "label": "Above contract rate",
+      "count": 8,
+      "cents": 49711
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_claim",
+      "label": "Refund claim with no ERP order",
+      "count": 1,
+      "cents": 15000
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "cancelled_but_shipped",
+      "label": "Cancelled in ERP, moved by carrier",
+      "count": 1,
+      "cents": 0
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "event_after_delivery",
+      "label": "Scan after delivery",
+      "count": 1,
+      "cents": 0
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_tracking",
+      "label": "Tracking with no ERP order",
+      "count": 6,
+      "cents": 0
+    }
+  ],
+  "matrix": [
+    {
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "CPL",
+      "n": 5,
+      "cents": 265575
+    },
+    {
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "BLX",
+      "n": 6,
+      "cents": 54736
+    },
+    {
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "RDR",
+      "n": 1,
+      "cents": 32000
+    },
+    {
+      "type": "BILLING_OVERCHARGE",
+      "carrier": "NSF",
+      "n": 2,
+      "cents": 23000
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "NSF",
+      "n": 6,
+      "cents": 119900
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "BLX",
+      "n": 3,
+      "cents": 56840
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "RDR",
+      "n": 2,
+      "cents": 26000
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "UNKNOWN",
+      "n": 1,
+      "cents": 15000
+    },
+    {
+      "type": "ORPHAN_OR_CONFLICT",
+      "carrier": "CPL",
+      "n": 3,
+      "cents": 0
+    },
+    {
+      "type": "SLA_BREACH",
+      "carrier": "RDR",
+      "n": 8,
+      "cents": 607350
+    },
+    {
+      "type": "SLA_BREACH",
+      "carrier": "NSF",
+      "n": 3,
+      "cents": 106900
+    },
+    {
+      "type": "SLA_BREACH",
+      "carrier": "CPL",
+      "n": 2,
+      "cents": 105460
+    },
+    {
+      "type": "SLA_BREACH",
+      "carrier": "BLX",
+      "n": 1,
+      "cents": 11800
+    },
+    {
+      "type": "SLA_BREACH",
+      "carrier": "UNKNOWN",
+      "n": 1,
+      "cents": 11400
+    },
+    {
+      "type": "STALLED_SHIPMENT",
+      "carrier": "RDR",
+      "n": 2,
+      "cents": 181000
+    },
+    {
+      "type": "STALLED_SHIPMENT",
+      "carrier": "NSF",
+      "n": 1,
+      "cents": 31500
+    },
+    {
+      "type": "STALLED_SHIPMENT",
+      "carrier": "BLX",
+      "n": 1,
+      "cents": 24000
+    },
+    {
+      "type": "STALLED_SHIPMENT",
+      "carrier": "CPL",
+      "n": 1,
+      "cents": 0
+    }
+  ],
+  "fixes": [
+    {
+      "rank": 1,
+      "fix_code": "CARRIER_SLA",
+      "title": "Hold carriers to the delivery promise",
+      "count": 15,
+      "cents": 842910,
+      "share": "50.4",
+      "parts": [
+        {
+          "subtype": "delivered_late",
+          "label": "Delivered late",
+          "count": 11,
+          "cents": 554610
+        },
+        {
+          "subtype": "overdue_undelivered",
+          "label": "Past due, not delivered",
+          "count": 4,
+          "cents": 288300
+        }
+      ],
+      "lead_carrier": "RDR",
+      "lead_carrier_label": "RedRock Haulage",
+      "lead_carrier_cents": 607350,
+      "lead_carrier_count": 8,
+      "lead_carrier_share": "72.1"
+    },
+    {
+      "rank": 2,
+      "fix_code": "INVOICE_AUDIT",
+      "title": "Check every carrier invoice before it is paid",
+      "count": 14,
+      "cents": 375311,
+      "share": "22.4",
+      "parts": [
+        {
+          "subtype": "duplicate_invoice",
+          "label": "Billed twice",
+          "count": 4,
+          "cents": 273500
+        },
+        {
+          "subtype": "cancelled_shipment",
+          "label": "Bill for a cancelled order",
+          "count": 2,
+          "cents": 52100
+        },
+        {
+          "subtype": "above_contract_rate",
+          "label": "Above contract rate",
+          "count": 8,
+          "cents": 49711
+        }
+      ],
+      "lead_carrier": "CPL",
+      "lead_carrier_label": "Coastal Parcel Lines",
+      "lead_carrier_cents": 265575,
+      "lead_carrier_count": 5,
+      "lead_carrier_share": "70.8"
+    },
+    {
+      "rank": 3,
+      "fix_code": "STALL_ALERT",
+      "title": "Chase any shipment that goes quiet for 48 hours",
+      "count": 5,
+      "cents": 236500,
+      "share": "14.1",
+      "parts": [
+        {
+          "subtype": "no_scan_48h",
+          "label": "No tracking update",
+          "count": 5,
+          "cents": 236500
+        }
+      ],
+      "lead_carrier": "RDR",
+      "lead_carrier_label": "RedRock Haulage",
+      "lead_carrier_cents": 181000,
+      "lead_carrier_count": 2,
+      "lead_carrier_share": "76.5"
+    },
+    {
+      "rank": 4,
+      "fix_code": "MATCH_BEFORE_PAY",
+      "title": "Hold bills and refund claims that match no order or delivery",
+      "count": 7,
+      "cents": 217740,
+      "share": "13.0",
+      "parts": [
+        {
+          "subtype": "orphan_invoice",
+          "label": "Invoice with no ERP order",
+          "count": 4,
+          "cents": 123240
+        },
+        {
+          "subtype": "claim_contradicts_tracking",
+          "label": "Claim contradicts tracking",
+          "count": 2,
+          "cents": 79500
+        },
+        {
+          "subtype": "orphan_claim",
+          "label": "Refund claim with no ERP order",
+          "count": 1,
+          "cents": 15000
+        }
+      ],
+      "lead_carrier": "NSF",
+      "lead_carrier_label": "NorthStar Freight",
+      "lead_carrier_cents": 119900,
+      "lead_carrier_count": 3,
+      "lead_carrier_share": "55.1"
+    },
+    {
+      "rank": 5,
+      "fix_code": "CLEAN_FEEDS",
+      "title": "Fix order and status mismatches at the source",
+      "count": 8,
+      "cents": 0,
+      "share": "0.0",
+      "parts": [
+        {
+          "subtype": "cancelled_but_shipped",
+          "label": "Cancelled in ERP, moved by carrier",
+          "count": 1,
+          "cents": 0
+        },
+        {
+          "subtype": "event_after_delivery",
+          "label": "Scan after delivery",
+          "count": 1,
+          "cents": 0
+        },
+        {
+          "subtype": "orphan_tracking",
+          "label": "Tracking with no ERP order",
+          "count": 6,
+          "cents": 0
+        }
+      ],
+      "lead_carrier": "BLX",
+      "lead_carrier_label": "BlueLine Express",
+      "lead_carrier_cents": 0,
+      "lead_carrier_count": 1,
+      "lead_carrier_share": "0.0"
+    }
+  ],
+  "sla": {
+    "breached": 15,
+    "due": 45,
+    "orders": 60,
+    "rate": "33.3"
+  },
+  "sla_by_tier": [
+    {
+      "name": "Enterprise",
+      "breached": 8,
+      "due": 21,
+      "rate": "38.1"
+    },
+    {
+      "name": "Standard",
+      "breached": 7,
+      "due": 24,
+      "rate": "29.2"
+    }
+  ],
+  "sla_by_carrier": [
+    {
+      "name": "BLX",
+      "breached": 1,
+      "due": 10,
+      "rate": "10.0"
+    },
+    {
+      "name": "CPL",
+      "breached": 2,
+      "due": 11,
+      "rate": "18.2"
+    },
+    {
+      "name": "NSF",
+      "breached": 3,
+      "due": 12,
+      "rate": "25.0"
+    },
+    {
+      "name": "RDR",
+      "breached": 8,
+      "due": 11,
+      "rate": "72.7"
+    },
+    {
+      "name": "UNKNOWN",
+      "breached": 1,
+      "due": 1,
+      "rate": "100.0"
+    }
+  ],
+  "quarantine": {
+    "open": 21,
+    "by_source": {
+      "billing": 8,
+      "erp": 6,
+      "tracking": 7
+    },
+    "by_reason": {
+      "MISSING_FIELD": 4,
+      "BAD_AMOUNT": 3,
+      "CONFLICTING_DUPLICATE": 3,
+      "BAD_TIMESTAMP": 2,
+      "BAD_DATE": 1,
+      "BAD_JSON": 1,
+      "BAD_ROW_SHAPE": 1,
+      "BAD_STATUS": 1,
+      "BAD_TIER": 1,
+      "CURRENCY_MISMATCH": 1,
+      "MISSING_CURRENCY": 1,
+      "NON_POSITIVE_AMOUNT": 1,
+      "UNKNOWN_CURRENCY": 1
+    },
+    "closed": {},
+    "backlog_limit": 30,
+    "backlog_alert": false
+  },
+  "feed_health": [
+    {
+      "carrier": "NSF",
+      "name": "NorthStar Freight",
+      "last_event": "2026-12-27T18:30:00Z",
+      "minutes_silent": 690,
+      "events": 68,
+      "alert": false
+    },
+    {
+      "carrier": "BLX",
+      "name": "BlueLine Express",
+      "last_event": "2026-12-27T14:56:00Z",
+      "minutes_silent": 904,
+      "events": 54,
+      "alert": false
+    },
+    {
+      "carrier": "RDR",
+      "name": "RedRock Haulage",
+      "last_event": "2026-12-27T21:45:00Z",
+      "minutes_silent": 495,
+      "events": 69,
+      "alert": false
+    },
+    {
+      "carrier": "CPL",
+      "name": "Coastal Parcel Lines",
+      "last_event": "2026-12-27T09:05:00Z",
+      "minutes_silent": 1255,
+      "events": 62,
+      "alert": false
+    }
+  ],
+  "duplicates_skipped": {
+    "erp/orders_export.csv": 2,
+    "erp/orders_late_batch.json": 6,
+    "tracking/webhooks.jsonl": 11,
+    "billing/carrier_invoices.json": 1,
+    "billing/carrier_invoices_dec.csv": 3,
+    "billing/refund_claims.csv": 1
+  },
+  "load_runs": [
+    {
+      "file": "erp/orders_export.csv",
+      "seen": 55,
+      "inserted_first": 48,
+      "duplicates_first": 2,
+      "quarantined_first": 5,
+      "inserted_again": 0,
+      "quarantined_again": 0
+    },
+    {
+      "file": "erp/orders_late_batch.json",
+      "seen": 19,
+      "inserted_first": 12,
+      "duplicates_first": 6,
+      "quarantined_first": 1,
+      "inserted_again": 0,
+      "quarantined_again": 0
+    },
+    {
+      "file": "tracking/webhooks.jsonl",
+      "seen": 274,
+      "inserted_first": 256,
+      "duplicates_first": 11,
+      "quarantined_first": 7,
+      "inserted_again": 0,
+      "quarantined_again": 0
+    },
+    {
+      "file": "billing/carrier_invoices.json",
+      "seen": 43,
+      "inserted_first": 39,
+      "duplicates_first": 1,
+      "quarantined_first": 3,
+      "inserted_again": 0,
+      "quarantined_again": 0
+    },
+    {
+      "file": "billing/carrier_invoices_dec.csv",
+      "seen": 23,
+      "inserted_first": 16,
+      "duplicates_first": 3,
+      "quarantined_first": 4,
+      "inserted_again": 0,
+      "quarantined_again": 0
+    },
+    {
+      "file": "billing/refund_claims.csv",
+      "seen": 11,
+      "inserted_first": 9,
+      "duplicates_first": 1,
+      "quarantined_first": 1,
+      "inserted_again": 0,
+      "quarantined_again": 0
+    }
+  ],
+  "out_of_order_events": 10,
+  "estimate_cents": 1800000,
+  "invoice_checks": {
+    "invoices": 55,
+    "checked": 51,
+    "unmatched": 4,
+    "in_quarantine": 7
+  },
+  "feed_warnings": []
+}

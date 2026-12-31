@@ -1,0 +1,409 @@
+{
+  "as_of": "2026-12-28T06:00:00Z",
+  "loaded": {
+    "orders": 60,
+    "events": 256,
+    "invoices": 55,
+    "claims": 9
+  },
+  "duplicates_skipped": {
+    "orders": 8,
+    "events": 11,
+    "invoices": 4,
+    "claims": 1
+  },
+  "quarantined": {
+    "orders": 6,
+    "events": 7,
+    "invoices": 7,
+    "claims": 1
+  },
+  "quarantine_reason_codes": [
+    "billing:BAD_AMOUNT",
+    "billing:BAD_AMOUNT",
+    "billing:CONFLICTING_DUPLICATE",
+    "billing:CURRENCY_MISMATCH",
+    "billing:MISSING_CURRENCY",
+    "billing:MISSING_FIELD",
+    "billing:NON_POSITIVE_AMOUNT",
+    "billing:UNKNOWN_CURRENCY",
+    "erp:BAD_AMOUNT",
+    "erp:BAD_DATE",
+    "erp:BAD_ROW_SHAPE",
+    "erp:BAD_TIER",
+    "erp:CONFLICTING_DUPLICATE",
+    "erp:MISSING_FIELD",
+    "tracking:BAD_JSON",
+    "tracking:BAD_STATUS",
+    "tracking:BAD_TIMESTAMP",
+    "tracking:BAD_TIMESTAMP",
+    "tracking:CONFLICTING_DUPLICATE",
+    "tracking:MISSING_FIELD",
+    "tracking:MISSING_FIELD"
+  ],
+  "carrier_backfill": {
+    "ORD-1029": "invoice",
+    "ORD-1037": "tracking",
+    "ORD-1042": "tracking",
+    "ORD-1060": "tracking",
+    "ORD-1043": null,
+    "ORD-1050": null,
+    "ORD-1064": null
+  },
+  "exceptions": {
+    "BILL-INV-20007": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "duplicate_invoice",
+      "impact_cents": 35500,
+      "carrier": "CPL",
+      "tier": "Standard"
+    },
+    "BILL-INV-20009": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 575,
+      "carrier": "CPL",
+      "tier": "Standard"
+    },
+    "BILL-INV-20012": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 3102,
+      "carrier": "BLX",
+      "tier": "Enterprise"
+    },
+    "BILL-INV-20013": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 4884,
+      "carrier": "BLX",
+      "tier": "Standard"
+    },
+    "BILL-INV-20017": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 7788,
+      "carrier": "BLX",
+      "tier": "Enterprise"
+    },
+    "BILL-INV-20022": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "duplicate_invoice",
+      "impact_cents": 188000,
+      "carrier": "CPL",
+      "tier": "Standard"
+    },
+    "BILL-INV-20025": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "cancelled_shipment",
+      "impact_cents": 28600,
+      "carrier": "BLX",
+      "tier": "Enterprise"
+    },
+    "BILL-INV-20026": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "duplicate_invoice",
+      "impact_cents": 32000,
+      "carrier": "RDR",
+      "tier": "Standard"
+    },
+    "BILL-INV-20029": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 5000,
+      "carrier": "NSF",
+      "tier": "Enterprise"
+    },
+    "BILL-INV-20033": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 4290,
+      "carrier": "BLX",
+      "tier": "Enterprise"
+    },
+    "BILL-INV-20038": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 6072,
+      "carrier": "BLX",
+      "tier": "Standard"
+    },
+    "BILL-INV-20039": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "cancelled_shipment",
+      "impact_cents": 23500,
+      "carrier": "CPL",
+      "tier": "Standard"
+    },
+    "BILL-INV-20044": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "duplicate_invoice",
+      "impact_cents": 18000,
+      "carrier": "CPL",
+      "tier": "Standard"
+    },
+    "BILL-INV-20049": {
+      "type": "BILLING_OVERCHARGE",
+      "subtype": "above_contract_rate",
+      "impact_cents": 18000,
+      "carrier": "NSF",
+      "tier": "Enterprise"
+    },
+    "CONF-CLM-3002": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "claim_contradicts_tracking",
+      "impact_cents": 30000,
+      "carrier": "BLX",
+      "tier": "Enterprise"
+    },
+    "CONF-CLM-3005": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "claim_contradicts_tracking",
+      "impact_cents": 49500,
+      "carrier": "NSF",
+      "tier": "Standard"
+    },
+    "CONF-ORD-1035-SEQUENCE": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "event_after_delivery",
+      "impact_cents": 0,
+      "carrier": "NSF",
+      "tier": "Standard"
+    },
+    "CONF-ORD-1036-CANCELLED": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "cancelled_but_shipped",
+      "impact_cents": 0,
+      "carrier": "CPL",
+      "tier": "Standard"
+    },
+    "ORPH-CLM-3007": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_claim",
+      "impact_cents": 15000,
+      "carrier": "UNKNOWN",
+      "tier": "Unknown"
+    },
+    "ORPH-INV-20002": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_invoice",
+      "impact_cents": 26000,
+      "carrier": "RDR",
+      "tier": "Unknown"
+    },
+    "ORPH-INV-20024": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_invoice",
+      "impact_cents": 29200,
+      "carrier": "NSF",
+      "tier": "Unknown"
+    },
+    "ORPH-INV-20027": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_invoice",
+      "impact_cents": 41200,
+      "carrier": "NSF",
+      "tier": "Unknown"
+    },
+    "ORPH-INV-20034": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_invoice",
+      "impact_cents": 26840,
+      "carrier": "BLX",
+      "tier": "Unknown"
+    },
+    "ORPH-TRK-ORD-1002": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_tracking",
+      "impact_cents": 0,
+      "carrier": "RDR",
+      "tier": "Unknown"
+    },
+    "ORPH-TRK-ORD-1025": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_tracking",
+      "impact_cents": 0,
+      "carrier": "NSF",
+      "tier": "Unknown"
+    },
+    "ORPH-TRK-ORD-1039": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_tracking",
+      "impact_cents": 0,
+      "carrier": "CPL",
+      "tier": "Unknown"
+    },
+    "ORPH-TRK-ORD-1046": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_tracking",
+      "impact_cents": 0,
+      "carrier": "BLX",
+      "tier": "Unknown"
+    },
+    "ORPH-TRK-ORD-9001": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_tracking",
+      "impact_cents": 0,
+      "carrier": "NSF",
+      "tier": "Unknown"
+    },
+    "ORPH-TRK-SHP-77410": {
+      "type": "ORPHAN_OR_CONFLICT",
+      "subtype": "orphan_tracking",
+      "impact_cents": 0,
+      "carrier": "CPL",
+      "tier": "Unknown"
+    },
+    "SLA-ORD-1004": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 64000,
+      "carrier": "RDR",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1009": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 19250,
+      "carrier": "RDR",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1013": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 13200,
+      "carrier": "RDR",
+      "tier": "Standard"
+    },
+    "SLA-ORD-1017": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 225000,
+      "carrier": "RDR",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1021": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 17500,
+      "carrier": "RDR",
+      "tier": "Standard"
+    },
+    "SLA-ORD-1026": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 24000,
+      "carrier": "NSF",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1030": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 11800,
+      "carrier": "BLX",
+      "tier": "Standard"
+    },
+    "SLA-ORD-1034": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 78000,
+      "carrier": "RDR",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1038": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 2960,
+      "carrier": "CPL",
+      "tier": "Standard"
+    },
+    "SLA-ORD-1040": {
+      "type": "SLA_BREACH",
+      "subtype": "overdue_undelivered",
+      "impact_cents": 102500,
+      "carrier": "CPL",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1041": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 26400,
+      "carrier": "RDR",
+      "tier": "Standard"
+    },
+    "SLA-ORD-1045": {
+      "type": "SLA_BREACH",
+      "subtype": "delivered_late",
+      "impact_cents": 72500,
+      "carrier": "NSF",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1048": {
+      "type": "SLA_BREACH",
+      "subtype": "overdue_undelivered",
+      "impact_cents": 164000,
+      "carrier": "RDR",
+      "tier": "Enterprise"
+    },
+    "SLA-ORD-1050": {
+      "type": "SLA_BREACH",
+      "subtype": "overdue_undelivered",
+      "impact_cents": 11400,
+      "carrier": "UNKNOWN",
+      "tier": "Standard"
+    },
+    "SLA-ORD-1051": {
+      "type": "SLA_BREACH",
+      "subtype": "overdue_undelivered",
+      "impact_cents": 10400,
+      "carrier": "NSF",
+      "tier": "Standard"
+    },
+    "STALL-ORD-1040": {
+      "type": "STALLED_SHIPMENT",
+      "subtype": "no_scan_48h",
+      "impact_cents": 0,
+      "carrier": "CPL",
+      "tier": "Enterprise"
+    },
+    "STALL-ORD-1048": {
+      "type": "STALLED_SHIPMENT",
+      "subtype": "no_scan_48h",
+      "impact_cents": 41000,
+      "carrier": "RDR",
+      "tier": "Enterprise"
+    },
+    "STALL-ORD-1054": {
+      "type": "STALLED_SHIPMENT",
+      "subtype": "no_scan_48h",
+      "impact_cents": 140000,
+      "carrier": "RDR",
+      "tier": "Enterprise"
+    },
+    "STALL-ORD-1056": {
+      "type": "STALLED_SHIPMENT",
+      "subtype": "no_scan_48h",
+      "impact_cents": 31500,
+      "carrier": "NSF",
+      "tier": "Standard"
+    },
+    "STALL-ORD-1057": {
+      "type": "STALLED_SHIPMENT",
+      "subtype": "no_scan_48h",
+      "impact_cents": 24000,
+      "carrier": "BLX",
+      "tier": "Standard"
+    }
+  },
+  "total_by_type_cents": {
+    "BILLING_OVERCHARGE": 375311,
+    "ORPHAN_OR_CONFLICT": 217740,
+    "SLA_BREACH": 842910,
+    "STALLED_SHIPMENT": 236500
+  },
+  "total_cents": 1672461,
+  "after_fixing_quarantined_orders": {
+    "note": "If ORD-1002's promised date is corrected to 01 Dec 2026 and replayed, its tracking and invoice stop being orphans and a new SLA breach appears: delivered 2 days late, Standard tier.",
+    "SLA-ORD-1002_impact_cents": 8800
+  }
+}
