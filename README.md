@@ -100,4 +100,4 @@ pip install -r requirements-dev.txt && pytest
 - The LLM diagnosis is optional and off by default. It has been tested against a local fake API, not a paid provider.
 
 Take-home assignment for the AntBox Forward Deployed Engineer internship (KIIT 2028 batch). All company and carrier names
-are fictional. Built with an AI coding assistant, which the brief allows.
+are fictional. Built with an AI coding assistant.
