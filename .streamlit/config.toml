@@ -1,6 +1,34 @@
+[server]
+enableStaticServing = true          # serves the typeface in static/, so the page depends on no other site
+
 [theme]
 base = "light"
-primaryColor = "#257de0"
+# Overpass is drawn from Highway Gothic, the lettering on US road signs.
+font = "Overpass, sans-serif"
+# One green: the sign, the main buttons and the open tab. White on it reads at 7.5:1 (WCAG AA asks for 4.5:1).
+primaryColor = "#00604a"
+# Streamlit prints captions in this colour at 60% strength, so it has to be near black for them to pass AA as well.
+textColor = "#0f1a15"
+secondaryBackgroundColor = "#ffffff"
+borderColor = "#c6d1cb"
+baseRadius = "0.375rem"
+dataframeHeaderBackgroundColor = "#eef3f0"
+dataframeHeaderTextColor = "#35443d"
+codeBackgroundColor = "#eef3f0"
+codeTextColor = "#0f1a15"
+grayBackgroundColor = "#e4ebe7"
+grayTextColor = "#35443d"
+headingFontSizes = ["2.5rem", "1.5rem", "1.375rem", "1.125rem", "1rem", "1rem"]
+headingFontWeights = [700, 700, 700, 700, 700, 700]
+metricValueFontSize = "1.625rem"
+metricValueFontWeight = 700
+paddingTop = "1rem"
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/Overpass.woff2"
+weight = "400 800"
+style = "normal"
 
 [client]
 toolbarMode = "minimal"

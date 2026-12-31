@@ -32,12 +32,68 @@ from swiftship.config import load_terms  # noqa: E402
 from swiftship.dates import show_date, show_duration, show_ts  # noqa: E402
 from swiftship.money import fmt, fmt_rate  # noqa: E402
 from swiftship.normalize import COLUMN_ALIASES, REQUIRED, map_columns  # noqa: E402
-from swiftship.reconcile import CLAIM_WORDS, FIX_OF, FIXES, SUBTYPE_LABEL, TYPE_LABEL, _sorted_events, show_kg, show_pct  # noqa: E402
+from swiftship.reconcile import CLAIM_WORDS, FIX_OF, FIXES, SUBTYPE_LABEL, TYPE_LABEL, _sorted_events, plural, show_kg, show_pct  # noqa: E402
 
-BAR_COLOR = "#257de0"          # one hue for ranked bars: colour carries no meaning, the labels do
+BAR_COLOR = "#00604a"          # the largest bar only, so "who?" is answered at a glance. Same green as primaryColor in config.toml
+BAR_REST = "#a3b5ac"           # every other bar
 STATUS_BADGE = {"Open": ("gray", ":material/radio_button_unchecked:"), "Dispute approved": ("blue", ":material/gavel:"),
                 "Escalated": ("orange", ":material/priority_high:"), "Resolved": ("green", ":material/check_circle:")}
 TIER_OPTIONS = ["Enterprise", "Standard", "Unknown"]
+# Only what the theme in config.toml has no option for. The page has one loud thing, the road sign at the top that says where
+# the money is going; everything below it is plain text, rules and tables, with a box only around the controls that decide.
+STYLE = """<style>
+:root {--sign: #00604a; --rule: #c6d1cb; --works: #fff3c4; --works-line: #d9a400;}
+.st-key-sign {background: var(--sign); border-radius: 1rem; box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 9px #fff; padding: 2rem 2.25rem 1.75rem; margin-bottom: .5rem;}
+.st-key-sign :is(h1, p, dt, dd, [data-testid="stMetricValue"]) {color: #fff !important;}
+.st-key-sign svg {stroke: #fff !important;}
+.st-key-sign h1 {padding: 0 0 .75rem; line-height: 1.1; text-wrap: balance;}
+.st-key-sign [data-testid="stCaptionContainer"] {opacity: 1;}
+.st-key-sign [data-testid="stColumn"]:first-child [data-testid="stVerticalBlock"] {height: 100%; justify-content: space-between;}
+/* Every figure on the page reads like a line on a road sign: the name on the left, the amount on the right. */
+[data-testid="stMetric"] > div {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; width: 100%;}
+[data-testid="stMetricValue"] {font-variant-numeric: tabular-nums; line-height: 1.15; padding: 0;}
+[data-testid="stMetricLabel"] p {font-size: 1rem; font-weight: 600;}
+.st-key-sign [data-testid="stMetricLabel"] p {font-size: 1.375rem; font-weight: 700;}
+.st-key-sign [data-testid="stMetricValue"] {font-size: 2.75rem; font-weight: 800;}
+.st-key-sign .ways {margin: 0; padding: .625rem 0 0; border-top: 3px solid #fff;}
+.ways div {display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .25rem 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3;}
+.ways dd {margin: 0; font-weight: 700; font-variant-numeric: tabular-nums;}
+.st-key-kpis {padding: .5rem 0;}
+.st-key-fixes [data-testid="stHorizontalBlock"] {border-top: 1px solid var(--rule); padding-top: .75rem;}
+.st-key-fixes [data-testid="stColumn"]:last-child {flex: none; width: auto; min-width: max-content;}
+.st-key-fixes [data-testid="stColumn"]:last-child p {text-align: right; font-size: 1.25rem; font-variant-numeric: tabular-nums;}
+.st-key-systems [data-testid="stColumn"] + [data-testid="stColumn"] {border-left: 1px solid var(--rule); padding-left: 1rem;}
+[data-testid="stTable"] > div {border: 0; border-radius: 0;}
+[data-testid="stTable"] :is(th, td) {border-left: 0; border-right: 0; padding-left: 0 !important; padding-right: .75rem;}
+[data-testid="stMain"] hr {margin: 1rem 0 0;}
+[data-testid="stMarkdownContainer"] p {max-width: 80ch;}
+[data-testid="stTable"] p {max-width: none;}
+[class*="st-key-email_"] {max-width: 60rem;}
+[class*="st-key-works_"] {background: var(--works); border-color: var(--works-line);}
+[data-testid="stTabs"] [role="tablist"] {gap: 1.75rem;}
+[data-testid="stTab"] {height: 48px; padding: 0;}
+[data-testid="stTab"] p {font-size: 1.0625rem; font-weight: 600;}
+[data-testid="stTab"][aria-selected="true"] {box-shadow: inset 0 -4px var(--sign);}
+/* Below this width the three records no longer fit side by side, so they go one under the other instead of being cut off. */
+@media (max-width: 1200px) {
+  .st-key-systems [data-testid="stHorizontalBlock"] {flex-direction: column;}
+  .st-key-systems [data-testid="stColumn"] {width: 100%; flex: none; border-left: 0 !important; padding-left: 0 !important;}
+}
+@media (max-width: 640px) {
+  .st-key-sign {padding: 1.625rem 1.5rem 1.375rem;}
+  .st-key-sign [data-testid="stHorizontalBlock"] {gap: 1.25rem;}
+  .st-key-sign h1 {font-size: 1.75rem;}
+  .st-key-sign [data-testid="stMetricLabel"] p {font-size: 1.125rem;}
+  .st-key-sign [data-testid="stMetricValue"] {font-size: 1.75rem;}
+  .ways div {font-size: 1.0625rem;}
+  .st-key-filters [data-testid="stHorizontalBlock"] {align-items: flex-end;}
+  .st-key-filters [data-testid="stColumn"] {min-width: calc(50% - .5rem);}
+  .st-key-kpis [data-testid="stHorizontalBlock"] {gap: 1rem;}
+  .st-key-fixes [data-testid="stHorizontalBlock"] {flex-wrap: nowrap;}
+  .st-key-fixes [data-testid="stColumn"]:first-child {min-width: 0;}
+  [data-testid="stTable"] :is(th, td, p) {padding-right: .25rem; font-size: .8125rem;}
+}
+</style>"""
 
 
 def esc(text) -> str:
@@ -53,6 +109,12 @@ def clicked_row(event):
     selection = event.selection if event is not None else {}
     cells = selection.get("cells") or []
     return int(cells[0][0]) if cells else None
+
+
+def widths(pinned: bool = False, **pixels) -> dict:
+    """Column widths for a table whose last column holds a sentence. Spare width is shared among the columns that are not
+    pinned, so pinning the short ones leaves all of it to the sentence (and prints them in grey)."""
+    return {name: st.column_config.Column(width=width, pinned=pinned) for name, width in pixels.items()}
 
 
 def flash(kind: str, text: str) -> None:
@@ -91,20 +153,31 @@ def load_llm_settings() -> None:
 
 # ---- header, KPIs, filters -------------------------------------------------------------
 
-def header(conn) -> None:
+def sign(conn, carriers, tiers, types) -> None:
+    """The road sign at the top: the total at risk, then the exception types it goes to, largest first."""
     window = impact.data_window(conn)
-    left, right = st.columns([4, 1], vertical_alignment="bottom")
+    left, right = st.columns([5, 6], gap="large")
     with left:
         st.title("SwiftShip: where the money is going")
         st.caption(
-            f"Data as of **{show_ts(window['as_of'])}**. Orders placed {show_date(window['first_order_date'])} to "
-            f"{show_date(window['last_order_date'])}: {window['orders']} orders, {window['events']} tracking events, "
-            f"{window['invoices']} carrier invoices, {window['claims']} refund claims. "
-            "Every dollar figure is worked out in SQL over whole cents."
+            f"Data as of **{show_ts(window['as_of'])}**: {window['orders']} orders placed {show_date(window['first_order_date'])} to "
+            f"{show_date(window['last_order_date'])}, {window['events']} tracking events, {window['invoices']} carrier invoices, "
+            f"{window['claims']} refund claims."
         )
-    with right:
-        st.text_input("Your name (for the audit log)", value="Demo reviewer", key="actor")
+    with right.container(gap="xsmall"):
+        risk = impact.total_at_risk(conn, carriers, tiers, types)
+        st.metric("Total $ at risk", fmt(risk["open_cents"]),
+                  help="Sum of the dollar impact of every exception that matches the filters and is not marked Resolved. "
+                       "Every dollar figure is worked out in SQL over whole cents.")
+        resolved = f" Resolved so far: {fmt(risk['resolved_cents'])}." if risk["resolved_cents"] else ""
+        st.caption(esc(f"{plural(risk['open_count'], 'open exception')}, by type.{resolved}"))
+        # Like the total, the lines leave out exceptions marked Resolved, so they always add up to it.
+        lines = sorted((r for r in impact.by_type(conn, carriers, tiers, types, open_only=True) if r["count"]), key=lambda r: -r["cents"])
+        if lines:
+            st.html("<dl class='ways'>" + "".join(f"<div><dt>{r['label']}</dt><dd>{fmt(r['cents'])}</dd></div>" for r in lines) + "</dl>")
 
+
+def changed_notice(conn) -> None:
     feeds = int(db.get_meta(conn, "sim_batches", "0"))
     decisions = conn.execute("SELECT COUNT(*) FROM exception_status WHERE status != 'Open'").fetchone()[0]
     fixed = conn.execute("SELECT COUNT(*) FROM quarantine WHERE status != 'open'").fetchone()[0]
@@ -123,64 +196,64 @@ def header(conn) -> None:
 
 
 def feed_warnings(conn) -> None:
-    """Say so, loudly, when a feed delivered nothing usable: the figures below are then missing that feed."""
+    """Say so, loudly, when a feed delivered nothing usable: the figures on the page are then missing that feed."""
     for warning in impact.feed_warnings(conn):
-        st.warning(esc(f"{warning} The figures below are missing this feed. See the Quarantine and Live feed tabs."),
+        st.warning(esc(f"{warning} The figures on this page are missing this feed. See the Quarantine and Live feed tabs."),
                    icon=":material/report:")
 
 
 def filters(conn) -> tuple:
     carriers_present = [row[0] for row in conn.execute("SELECT DISTINCT carrier FROM exceptions ORDER BY carrier")]
     types_present = [t for t in impact.TYPE_ORDER]
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.container(key="filters").columns(4)
     carriers = c1.multiselect("Carrier", carriers_present, format_func=lambda code: f"{impact.carrier_label(code)} ({code})",
                               placeholder="All carriers", key="f_carrier")
     tiers = c2.multiselect("Customer tier", TIER_OPTIONS, placeholder="All tiers", key="f_tier",
                            help="Unknown = the record points at an order that is not in the ERP export.")
     types = c3.multiselect("Exception type", types_present, format_func=lambda t: TYPE_LABEL[t],
                            placeholder="All exception types", key="f_type")
+    c4.text_input("Your name (for the audit log)", value="Demo reviewer", key="actor")
     return carriers or None, tiers or None, types or None
 
 
 def kpi_row(conn, carriers, tiers, types) -> None:
     k = impact.kpis(conn, carriers, tiers, types)
-    risk, sla, over, quarantine = k["risk"], k["sla"], k["overcharges"], k["quarantine"]
-    c1, c2, c3, c4 = st.columns(4)
+    sla, over, quarantine = k["sla"], k["overcharges"], k["quarantine"]
+    # Some tiles ignore some filters. While such a filter is on, the tile itself says so, not only its tooltip.
+    not_type = " The exception type filter does not change this." if types else ""
+    not_any = " The filters do not change this." if carriers or tiers or types else ""
+    c1, c2, c3 = [column.container(gap="xxsmall") for column in st.container(key="kpis").columns(3, gap="large")]
     with c1:
-        st.metric("Total $ at risk", fmt(risk["open_cents"]), border=True,
-                  help="Sum of the dollar impact of every exception that matches the filters and is not marked Resolved.")
-        resolved = f" Resolved so far: {fmt(risk['resolved_cents'])}." if risk["resolved_cents"] else ""
-        st.caption(esc(f"{risk['open_count']} open exceptions.{resolved}"))
-    with c2:
-        st.metric("SLA breach rate", f"{sla['rate']}%", border=True,
+        st.metric("SLA breach rate", f"{sla['rate']}%",
                   help="Breached orders divided by orders whose outcome is known (delivered, or past the promised window). "
                        "Follows the carrier and tier filters.")
-        st.caption(f"{sla['breached']} of {sla['due']} orders with a known outcome.")
-    with c3:
-        st.metric("Overcharges found", fmt(over["cents"]), border=True,
+        st.caption(f"{sla['breached']} of {sla['due']} orders with a known outcome.{not_type}")
+    with c2:
+        st.metric("Overcharges found", fmt(over["cents"]),
                   help="Carrier invoices above the contract rate beyond tolerance, billed twice, or billed for a cancelled order. "
                        "Follows the carrier and tier filters.")
         settled = over["count"] - over["open_count"]
-        st.caption(f"{over['count']} invoices to dispute." if not settled else
-                   f"{over['count']} invoices found, {settled} marked Resolved.")
-    with c4:
-        st.metric("Quarantined records", quarantine["open"], border=True,
+        st.caption((f"{plural(over['count'], 'invoice')} to dispute." if not settled else
+                    f"{plural(over['count'], 'invoice')} found, {settled} marked Resolved.") + not_type)
+    with c3:
+        st.metric("Quarantined records", quarantine["open"],
                   help="Records that could not be read. Each is kept with the exact reason and can be fixed and replayed "
                        "in the Quarantine tab. Not affected by the filters.")
         if quarantine["backlog_alert"]:
-            st.caption(f":orange[:material/warning: At or above the alert level of {quarantine['backlog_limit']}.]")
+            # Not a caption: at a caption's 60% strength the amber falls to 2.8:1.
+            st.markdown(f":small[:orange[:material/warning: At or above the alert level of {quarantine['backlog_limit']}.]{not_any}]")
         else:
             names = {"erp": "ERP", "tracking": "tracking", "billing": "billing"}
-            st.caption(", ".join(f"{names[key]} {quarantine['by_source'][key]}" for key in names if key in quarantine["by_source"])
-                       or "None waiting.")
+            waiting = ", ".join(f"{names[key]} {quarantine['by_source'][key]}" for key in names if key in quarantine["by_source"])
+            st.caption(f"{waiting or 'None waiting'}.{not_any}")
 
 
 # ---- charts ----------------------------------------------------------------------------
 
 def ranked_bars(rows: list, name_key: str, heading: str) -> None:
-    """Ranked horizontal bars, largest first, one hue, the dollar value at the tip of each bar."""
+    """Ranked horizontal bars, largest first and in green, the dollar value at the tip of each bar."""
     rows = sorted([r for r in rows if r["count"]], key=lambda r: -r["cents"])
-    st.markdown(f"**{heading}**")
+    st.markdown(f"#### {heading}")
     if not rows:
         st.caption("Nothing matches the filters.")
         return
@@ -189,28 +262,37 @@ def ranked_bars(rows: list, name_key: str, heading: str) -> None:
         "dollars": [r["cents"] / 100 for r in rows],          # floats only to draw the bar; the label is the exact figure
         "label": [fmt(r["cents"]) for r in rows],
         "count": [r["count"] for r in rows],
+        "color": [BAR_COLOR if r["cents"] == rows[0]["cents"] else BAR_REST for r in rows],
     })
     top = max(frame["dollars"].max(), 1)
     base = alt.Chart(frame).encode(
-        y=alt.Y("name:N", sort=None, title=None, axis=alt.Axis(labelLimit=200, ticks=False, domain=False, labelPadding=8)),
-        x=alt.X("dollars:Q", title=None, scale=alt.Scale(domain=[0, top * 1.28]),
-                axis=alt.Axis(format="$,.0f", tickCount=4, domain=False, ticks=False)),
+        y=alt.Y("name:N", sort=None, title=None, axis=alt.Axis(labelLimit=200, labelFontSize=14, ticks=False, domain=False, labelPadding=8)),
+        x=alt.X("dollars:Q", axis=None, scale=alt.Scale(domain=[0, top * 1.55])),     # no axis: every bar carries its exact figure
         tooltip=[alt.Tooltip("name:N", title=heading.split(" by ")[-1].capitalize()),
                  alt.Tooltip("label:N", title="$ at risk"), alt.Tooltip("count:Q", title="Exceptions")],
     )
-    bars = base.mark_bar(size=18, cornerRadiusEnd=4, color=BAR_COLOR)
-    tips = base.mark_text(align="left", dx=6, fontSize=12).encode(text="label:N")
-    st.altair_chart((bars + tips).properties(height=44 * len(frame) + 34), width="stretch")
+    bars = base.mark_bar(size=28, cornerRadiusEnd=4).encode(color=alt.Color("color:N", scale=None))
+    tips = base.mark_text(align="left", dx=6, fontSize=14, fontWeight=600).encode(text="label:N")
+    st.altair_chart((bars + tips).properties(height=48 * len(frame) + 10), width="stretch")
 
 
-def charts_and_fixes(conn, carriers, tiers, types) -> None:
-    # Like the "Total $ at risk" tile, the charts and the fix cards leave out exceptions marked Resolved,
-    # so the three always add up to the same number.
+def fixes_and_carriers(conn, carriers, tiers, types) -> None:
+    # Like the total on the sign, both sides leave out exceptions marked Resolved.
     by_type = impact.by_type(conn, carriers, tiers, types, open_only=True)
     by_carrier = impact.by_carrier(conn, carriers, tiers, types, open_only=True)
-    left, right = st.columns(2)
-    with left:
-        ranked_bars(by_type, "label", "$ at risk by exception type")
+    fixes = impact.top_fixes(conn, 3, carriers, tiers, types, open_only=True)
+    left, right = st.columns([7, 5], gap="large")
+    with left.container(key="fixes"):
+        st.markdown("#### What to do first" + (": the 3 fixes worth the most money" if len(fixes) == 3 else ""))
+        for fix in fixes:
+            what, worth = st.columns([4, 1])
+            with what.container(gap="xxsmall"):
+                st.markdown(f"**{fix['rank']}. {fix['title']}**")
+                st.caption(esc(f"{plural(fix['count'], 'exception')}, {fix['share']}% of the money shown.  \n"
+                               f"Largest share: {fix['lead_carrier_label']}, {fmt(fix['lead_carrier_cents'])}."))
+            worth.markdown(f"**{esc(fmt(fix['cents']))}**")
+        if not fixes:
+            st.caption("Nothing matches the filters.")
     with right:
         ranked_bars(by_carrier, "label", "$ at risk by carrier")
     with st.expander("Show these numbers as a table"):
@@ -223,35 +305,26 @@ def charts_and_fixes(conn, carriers, tiers, types) -> None:
                     hide_index=True, column_config={"$ at risk": st.column_config.NumberColumn(format="dollar")})
         st.caption("Exceptions marked Resolved are left out here, as they are from the total above.")
 
-    fixes = impact.top_fixes(conn, 3, carriers, tiers, types, open_only=True)
-    if fixes:
-        st.markdown("**The 3 fixes worth the most money**")
-        for column, fix in zip(st.columns(3), fixes):
-            with column.container(border=True):
-                st.markdown(f"**{fix['rank']}. {fix['title']}**")
-                st.markdown(f"### {esc(fmt(fix['cents']))}")
-                st.caption(esc(f"{fix['count']} exceptions, {fix['share']}% of the money shown. "
-                               f"Largest share: {fix['lead_carrier_label']}, {fmt(fix['lead_carrier_cents'])}."))
-
 
 # ---- the exception list and the side-by-side view ------------------------------------------
 
 def exception_table(conn, carriers, tiers, types):
     rows = impact.exceptions(conn, carriers, tiers, types)
-    st.markdown(f"**Exceptions ({len(rows)})** &nbsp; Click a row to see the ERP, tracking and billing records side by side.")
+    st.markdown(f"#### Exceptions ({len(rows)})")
+    st.caption("Click a row to see the ERP, tracking and billing records side by side.")
     if not rows:
         st.info("No exceptions match these filters.")
         return None
     frame = pd.DataFrame([{
-        "Exception": r["exception_id"], "Type": TYPE_LABEL[r["type"]], "What is wrong": r["headline"],
-        "Carrier": r["carrier"], "Tier": r["tier"], "$ at risk": r["impact_cents"] / 100, "Status": r["status"],
+        "Exception": r["exception_id"], "$ at risk": r["impact_cents"] / 100, "Type": TYPE_LABEL[r["type"]],
+        "Carrier": r["carrier"], "Tier": r["tier"], "Status": r["status"], "What is wrong": r["headline"],
     } for r in rows])
     visible = [r["exception_id"] for r in rows]
     key = f"exceptions_{abs(hash(tuple(visible)))}"
     event = st.dataframe(
         frame, hide_index=True, height=318, on_select="rerun", selection_mode="single-cell", key=key,
-        column_config={"$ at risk": st.column_config.NumberColumn(format="dollar", width="small"),
-                       "What is wrong": st.column_config.TextColumn(width="large")},
+        column_config=widths(Exception=146, Type=124, Carrier=82, Tier=78, Status=122, **{"What is wrong": 557})
+        | {"$ at risk": st.column_config.NumberColumn(format="dollar", width=80)},
     )
     chosen = clicked_row(event)
     if chosen is not None and chosen < len(visible):
@@ -362,17 +435,18 @@ def exception_detail(conn, exception_id: str) -> None:
         st.markdown(f"**{esc(exc['headline'])}.**")
         color, icon = STATUS_BADGE[exc["status"]]
         st.markdown(
-            f":blue-badge[{TYPE_LABEL[exc['type']]}] :gray-badge[{SUBTYPE_LABEL[exc['subtype']]}] "
+            f":gray-badge[{TYPE_LABEL[exc['type']]}] :gray-badge[{SUBTYPE_LABEL[exc['subtype']]}] "
             f":gray-badge[{impact.carrier_label(exc['carrier'])}] :gray-badge[Tier: {exc['tier']}] "
             f":{color}-badge[{icon} {exc['status']}]"
         )
-    money.metric("$ at risk", fmt(exc["impact_cents"]), border=True)
+    with money:
+        st.metric("$ at risk", fmt(exc["impact_cents"]))
 
-    st.markdown("**How the dollar figure is worked out**")
+    st.markdown("#### How the dollar figure is worked out")
     st.markdown(esc(exc["calculation"]))
 
-    st.markdown("**The three systems, side by side**")
-    erp, tracking, billing = st.columns([0.9, 1.3, 1.5], border=True)
+    st.markdown("#### The three systems, side by side")
+    erp, tracking, billing = st.container(key="systems").columns([0.8, 1.45, 1.4])
     with erp:
         erp_panel(conn, order_id)
     with tracking:
@@ -380,13 +454,13 @@ def exception_detail(conn, exception_id: str) -> None:
     with billing:
         billing_panel(conn, order_id)
 
-    left, right = st.columns([3, 2])
+    left, right = st.columns([3, 2], gap="large")
     with left:
-        st.markdown("**Diagnosis**")
+        st.markdown("#### Diagnosis")
         piece = comms.diagnosis(conn, exception_id)
         for label, body in piece["sections"]:
             if label != "What it costs":                     # shown above as "How the dollar figure is worked out"
-                st.markdown(f"*{label}.* {esc(body)}")
+                st.markdown(f"**{label}.** {esc(body)}")
         verdict = comms.check(conn, piece)
         st.caption(f":material/verified: Checked against the database: {verdict.summary()}")
         llm_panel(conn, exception_id)
@@ -398,7 +472,7 @@ def llm_panel(conn, exception_id: str) -> None:
     with st.expander("Rewrite this diagnosis with an LLM (optional)"):
         cfg = llm.llm_config()
         if cfg:
-            st.caption(f"LLM configured: model `{cfg['model']}`. Its answer is used only if every ID, date, dollar figure and "
+            st.caption(f"LLM configured: model '{cfg['model']}'. Its answer is used only if every ID, date, dollar figure and "
                        "number in it is the same as in the checked diagnosis above, in the same order. It may change the words, "
                        "not the facts. Otherwise the template is kept.")
         else:
@@ -428,15 +502,15 @@ def llm_panel(conn, exception_id: str) -> None:
 
 def action_panel(conn, exc) -> None:
     exception_id = exc["exception_id"]
-    with st.container(border=True):
-        st.markdown("**Decide**")
+    with st.container(border=True, key="decide"):
+        st.markdown("#### Decide")
         note = st.text_input("Note (optional, saved to the audit log)", key=f"note_{exception_id}")
-        buttons = st.columns(3)
+        buttons = st.container(horizontal=True, gap="xsmall")      # wraps when it is short of room, so no label is ever cut
         choices = [("approve_dispute", "Approve Dispute", ":material/gavel:"), ("mark_resolved", "Mark Resolved", ":material/check_circle:"),
                    ("escalate", "Escalate", ":material/priority_high:")]
-        for column, (action, label, icon) in zip(buttons, choices):
+        for action, label, icon in choices:
             already = exc["status"] == actions.ACTIONS[action][1]
-            if column.button(label, key=f"{action}_{exception_id}", icon=icon, disabled=already, width="stretch"):
+            if buttons.button(label, key=f"{action}_{exception_id}", icon=icon, disabled=already):
                 status = actions.act_on_exception(conn, exception_id, action, actor(), note)
                 conn.commit()
                 flash("success", f"{exception_id} is now '{status}'. Saved to the audit log.")
@@ -460,7 +534,7 @@ def action_panel(conn, exc) -> None:
 
 
 def exceptions_tab(conn, carriers, tiers, types) -> None:
-    charts_and_fixes(conn, carriers, tiers, types)
+    fixes_and_carriers(conn, carriers, tiers, types)
     selected = exception_table(conn, carriers, tiers, types)
     if selected:
         exception_detail(conn, selected)
@@ -482,7 +556,7 @@ def quarantine_tab(conn) -> None:
         sample = json.loads(conn.execute("SELECT raw_text FROM quarantine WHERE quarantine_id = ?", (ids[0],)).fetchone()[0])
         mapped, _ = map_columns(kind, sample)
         missing = [field for field in REQUIRED[kind] if field not in mapped] or list(COLUMN_ALIASES[kind])
-        with st.container(border=True):
+        with st.container(border=True, key=f"works_{kind}_{name}"):
             st.markdown(f":material/build: **{len(ids)} records have a column called `{name}` that the pipeline does not recognise**, "
                         f"and are missing `{'`, `'.join(missing)}`. If the feed renamed the column, map it back and replay them in one go.")
             a, b = st.columns([2, 3], vertical_alignment="bottom")
@@ -495,17 +569,15 @@ def quarantine_tab(conn) -> None:
                 st.rerun()
 
     rows = conn.execute("SELECT * FROM quarantine WHERE status = 'open' ORDER BY quarantine_id").fetchall()
-    st.markdown(f"**Waiting ({len(rows)})** &nbsp; Click a row to fix it.")
+    st.markdown(f"#### Waiting ({len(rows)})")
+    st.caption("Click a row to fix it.")
     if rows:
         frame = pd.DataFrame([{"#": r["quarantine_id"], "System": r["source"], "File": r["source_file"], "Row": r["source_row"],
                                "Exact reason": r["reason"]} for r in rows])
         ids = [r["quarantine_id"] for r in rows]
         key = f"quarantine_{abs(hash(tuple(ids)))}"
         event = st.dataframe(frame, hide_index=True, height=300, on_select="rerun", selection_mode="single-cell", key=key,
-                             column_config={"#": st.column_config.NumberColumn(width="small"),
-                                            "System": st.column_config.TextColumn(width="small"),
-                                            "Row": st.column_config.NumberColumn(width="small"),
-                                            "Exact reason": st.column_config.TextColumn(width="large")})
+                             column_config=widths(pinned=True, **{"#": 50, "System": 66, "File": 202, "Row": 50}))
         chosen = clicked_row(event)
         if chosen is not None and chosen < len(ids):
             st.session_state["selected_quarantine"] = ids[chosen]
@@ -528,7 +600,7 @@ def quarantine_tab(conn) -> None:
 
 def quarantine_editor(conn, row) -> None:
     qid = row["quarantine_id"]
-    with st.container(border=True):
+    with st.container():
         st.markdown(f"**Record #{qid}** from `{row['source_file']}`, row {row['source_row']} ({row['source']})")
         st.error(esc(row["reason"]), icon=":material/report:")
         edited = st.text_area("Edit the record, then replay it", value=_pretty(row["raw_text"]), height=260, key=f"edit_{qid}")
@@ -566,7 +638,7 @@ def quarantine_editor(conn, row) -> None:
 
 def live_feed_tab(conn) -> None:
     terms = load_terms()
-    st.markdown("**Carrier feed health**")
+    st.markdown("#### Carrier feed health")
     health = impact.feed_health(conn)
     st.dataframe(pd.DataFrame([{
         "Carrier": f"{h['name']} ({h['carrier']})",
@@ -578,7 +650,7 @@ def live_feed_tab(conn) -> None:
     st.caption(f"A carrier is flagged when it has sent nothing for more than {terms.feed_silent_hours} hours at the data snapshot. "
                "One silent shipment is a stalled shipment; a silent carrier is a feed problem.")
 
-    st.markdown("**Push new data in**")
+    st.markdown("#### Push new data in")
     a, b, c = st.columns(3)
     with a:
         if st.button("Simulate dirty feed", type="primary", icon=":material/bolt:", width="stretch"):
@@ -587,8 +659,8 @@ def live_feed_tab(conn) -> None:
             flash("success", f"{result['batch']} pushed: {result['counts']['seen']} messy records, six hours later. "
                              "See below for what happened to each one.")
             st.rerun()
-        st.caption(f"Six more hours of traffic: an ERP batch whose `{simulate.RENAMED_COLUMN['was']}` column has been renamed to "
-                   f"`{simulate.RENAMED_COLUMN['now']}`, duplicate and out-of-order webhooks, an orphan, unreadable records, "
+        st.caption(f"Six more hours of traffic: an ERP batch whose '{simulate.RENAMED_COLUMN['was']}' column has been renamed to "
+                   f"'{simulate.RENAMED_COLUMN['now']}', duplicate and out-of-order webhooks, an orphan, unreadable records, "
                    "an overcharge and a double bill.")
     with b:
         if st.button("Send the seed batch again", icon=":material/content_copy:", width="stretch"):
@@ -610,7 +682,7 @@ def live_feed_tab(conn) -> None:
 
     last = simulate.last_feed(conn)
     if last:
-        st.markdown(f"**Last simulated feed: {last['batch']}**")
+        st.markdown(f"#### Last simulated feed: {last['batch']}")
         delta = last["total_after_cents"] - last["total_before_cents"]
         st.markdown(esc(
             f"Clock moved from {show_ts(last['as_of_before'])} to {show_ts(last['as_of_after'])}. "
@@ -619,7 +691,7 @@ def live_feed_tab(conn) -> None:
             f"{fmt(last['total_after_cents'])} ({'+' if delta >= 0 else '-'}{fmt(abs(delta))})."))
         for note in last["notes"]:
             st.caption(esc(f"- {note}"))
-        left, right = st.columns(2)
+        left, right = st.container(), st.container()      # one under the other: side by side, both cut off their reasons
         with left:
             st.caption("What happened to each record")
             st.dataframe(pd.DataFrame([{"System": r["system"], "Record": r["record"], "Result": r["result"], "Reason": r["reason"]}
@@ -633,7 +705,7 @@ def live_feed_tab(conn) -> None:
             else:
                 st.caption("No exception changed.")
 
-    st.markdown("**Load history**")
+    st.markdown("#### Load history")
     runs = impact.load_history(conn, 40)
     st.dataframe(pd.DataFrame([{
         "Loaded (UTC)": show_ts(r["loaded_at"]).replace(" UTC", ""), "Batch": r["batch"], "File": r["file_name"], "Records": r["seen"],
@@ -645,7 +717,7 @@ def live_feed_tab(conn) -> None:
 # ---- emails and root causes ------------------------------------------------------------------------
 
 def comms_tab(conn) -> None:
-    st.markdown("**Root cause: the top 3 exceptions by dollar impact**")
+    st.markdown("#### Root cause: the top 3 exceptions by dollar impact")
     for rank, exc in enumerate(comms.top_exceptions(conn, 3), start=1):
         piece = comms.diagnosis(conn, exc["exception_id"])
         with st.expander(esc(f"{rank}. {piece['title']}"), expanded=rank == 1):
@@ -653,14 +725,14 @@ def comms_tab(conn) -> None:
                 st.markdown(f"**{label}.** {esc(body)}")
             st.caption(f":material/verified: {comms.check(conn, piece).summary()}")
 
-    st.markdown("**Ready-to-send emails**")
+    st.markdown("#### Ready-to-send emails")
     st.caption("Drafted from the database, not sent. The box under each email runs the code check on whatever text is in it: "
                "change any ID, dollar figure, date or number and click outside the box to see the check catch it. "
                "Wording can be changed freely; the check cannot judge wording, so a person still reads an email before it goes.")
     for title, email in (("Carrier dispute notice", comms.carrier_dispute_email(conn)),
                          ("Customer update", comms.customer_update_email(conn))):
-        with st.container(border=True):
-            st.markdown(f"**{title}**")
+        with st.container(key=f"email_{title}"):
+            st.markdown(f"##### {title}")
             if email is None:
                 st.caption("Nothing to send: no open exception of this kind.")
                 continue
@@ -695,7 +767,8 @@ def audit_tab(conn) -> None:
 
 def rules_tab() -> None:
     terms = load_terms()
-    st.markdown("**The fixed rules** (all read from `config/contract_terms.json`; these are sample contract terms for the assignment)")
+    st.markdown("#### The fixed rules")
+    st.caption("All read from `config/contract_terms.json`. These are sample contract terms for the assignment.")
     st.table(pd.DataFrame([
         {"Exception": "SLA breach", "Raised when": "Delivered after the end of the promised day (UTC), or past it and still not delivered.",
          "Dollar figure": "Per-day penalty x days late x order value, up to the tier's cap."},
@@ -710,18 +783,18 @@ def rules_tab() -> None:
     ]), hide_index=True)
     a, b = st.columns(2)
     with a:
-        st.markdown("**Late-delivery penalty by tier**")
+        st.markdown("#### Late-delivery penalty by tier")
         st.dataframe(pd.DataFrame([{"Tier": tier, "Per day late": show_pct(t.percent_per_day), "Cap": show_pct(t.cap_percent)}
                                    for tier, t in terms.sla.items()]), hide_index=True)
-        st.markdown("**Billing tolerance and currency**")
+        st.markdown("#### Billing tolerance and currency")
         st.caption(esc(f"An invoice may sit up to {show_pct(terms.tolerance_percent)} above contract (minimum {fmt(terms.tolerance_min_cents)}) "
                        f"before it is raised. Contract exchange rates to USD: "
                        + ", ".join(f"{code} {rate}" for code, rate in terms.fx.items() if code != "USD") + "."))
     with b:
-        st.markdown("**Carrier rate card**")
+        st.markdown("#### Carrier rate card")
         st.dataframe(pd.DataFrame([{"Carrier": f"{c.name} ({c.code})", "Base fee": fmt(c.base_cents), "Per kg": fmt_rate(c.per_kg_usd)}
                                    for c in terms.carriers.values()]), hide_index=True)
-    st.markdown("**Which fix each rule belongs to**")
+    st.markdown("#### Which fix each rule belongs to")
     st.table(pd.DataFrame([{"Fix": title, "Covers": ", ".join(SUBTYPE_LABEL[rule] for rule, fix in FIX_OF.items() if fix == code)}
                            for code, title in FIXES.items()]), hide_index=True)
     st.caption("Each exception belongs to exactly one fix, so the fixes add up to the total.")
@@ -731,17 +804,23 @@ def rules_tab() -> None:
 
 def main() -> None:
     st.set_page_config(page_title="SwiftShip: where the money is going", layout="wide")
-    st.html("<style>[data-testid='stMainBlockContainer'] {padding-top: 2.5rem;}</style>")
+    st.html(STYLE)
     load_llm_settings()
     bootstrap()
     conn = db.connect()
     try:
         pipeline.ensure_ready(conn)        # also covers a database that was wiped while the server kept running
         conn.commit()
-        header(conn)
-        show_flash()
-        feed_warnings(conn)
+        top = st.container(key="sign")     # drawn first, filled once the filters are known
+        # The messages that come and go sit in one box that is always there. Drawn loose, each one moved everything below it
+        # to a new place, and the browser rebuilt the page: a click made at that moment was lost and the page jumped to the top.
+        with st.container():
+            changed_notice(conn)
+            show_flash()
+            feed_warnings(conn)
         carriers, tiers, types = filters(conn)
+        with top:
+            sign(conn, carriers, tiers, types)
         kpi_row(conn, carriers, tiers, types)
         # Tab names never change (a changing label would bounce the viewer back to the first tab after an action).
         tabs = st.tabs(["Exceptions", "Quarantine", "Live feed", "Emails and root causes", "Audit log", "Rules"], key="main_tabs")
